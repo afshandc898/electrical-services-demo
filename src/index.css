@@ -1,0 +1,34 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+:root {
+  --color-electric: #FACC15;
+  --color-navy: #0F172A;
+  --color-white: #FFFFFF;
+}
+
+* { margin: 0; padding: 0; box-sizing: border-box; }
+html { scroll-behavior: smooth; }
+body { font-family: 'Inter', sans-serif; background: var(--color-navy); color: var(--white); }
+
+@keyframes spark {
+  0%, 100% { opacity: 0; transform: scale(0); }
+  50% { opacity: 1; transform: scale(1); }
+}
+
+@keyframes circuit {
+  0% { stroke-dashoffset: 100; }
+  100% { stroke-dashoffset: 0; }
+}
+
+.spark-anim { animation: spark 2s ease-in-out infinite; }
+.circuit-anim { stroke-dasharray: 10; animation: circuit 2s linear infinite; }
+
+.demo-banner {
+  position: fixed; top: 0; left: 0; right: 0; z-index: 1000;
+  background: linear-gradient(90deg, #0F172A 0%, #1E293B 100%);
+  color: white; padding: 8px; text-align: center; font-size: 14px;
+}
+.demo-banner a { color: #FACC15; text-decoration: underline; margin-left: 8px; }
+section { scroll-margin-top: 80px; }
